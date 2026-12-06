@@ -12,6 +12,11 @@ their authors:
   anatomynet-biomechanical-u-net-0-399-1-sota.ipynb soukeaizenz, v5                       Apache-2.0 (Kaggle default)
   ans-is-simple-physical-scale-u-net-geometry.ipynb watehell, v1                          Apache-2.0 (Kaggle default)
 
+s_public_rebuild/ uses, in addition:
+  anatomynet_public_weights.ipynb   the S notebook above (Apache-2.0) with one added setup cell
+  vera_raw.csv                      prediction table from dreaddevelopment/vera-seg-centerline-mt-correction-lb-0-45134 (Apache-2.0, Kaggle default)
+  model weights (not included)      akshaysharma2136/umud-5fold-unet4-sota-models (CC0-1.0)
+
 Apache-2.0 code may be included in a GPL-3.0 work; the Apache-2.0 text is in
 LICENSES/Apache-2.0.txt.
 

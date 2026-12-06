@@ -48,8 +48,12 @@ External material used by the components (all on Kaggle):
   `baseline_0374.csv`. The notebook can also **retrain both U-Nets from the challenge training masks**
   (`mode="full"`, about 1.5 h on a T4); see "Level 2" below.
 * S: files from the Kaggle dataset `umud-barrier-0400-models` (10-fold UNet4 checkpoints, the anchor
-  predictions `vera_raw.csv` and the inference cache `raw_ens_midpoint.npz`). The dataset is not public,
-  and the S notebook contains inference code only.
+  predictions `vera_raw.csv` and the inference cache `raw_ens_midpoint.npz`). The dataset is not public.
+  S can also be run entirely from public material (see "S from public material" below): the public
+  UNet4 checkpoints [`akshaysharma2136/umud-5fold-unet4-sota-models`](https://www.kaggle.com/datasets/akshaysharma2136/umud-5fold-unet4-sota-models)
+  (CC0) and the prediction table published in the public notebook
+  [Vera - Seg-Centerline MT Correction](https://www.kaggle.com/code/dreaddevelopment/vera-seg-centerline-mt-correction-lb-0-45134)
+  as `vera_raw.csv`.
 * E, N: no external datasets.
 
 The full list, with access status and licences, is in `EXTERNAL_MATERIAL.md`; software versions are in
@@ -95,11 +99,41 @@ to blend regenerated outputs whose hashes differ.
 |---|---|
 | G, W, E, N | Byte-identical to the files used (SHA-256 match) |
 | H, retrained from the challenge data (`mode="full"`) | `pa_deg` and `fl_mm` identical; `mt_mm` differs slightly (r = 0.956) because the U-Nets were retrained |
-| S | Could not be re-run: it needs a model dataset that is not public |
+| S, from public material only (see below) | r = 0.996 / 0.9997 / 0.996 (pa / fl / mt) against the file used |
 
 U41 does not use H's `mt_mm` (that column is 100% W after step 2). So the blend of the
 re-run outputs plus the original S file reproduces the submitted file exactly (private
 LB 0.22681).
+
+### S from public material
+
+`s_public_rebuild/anatomynet_public_weights.ipynb` is the S notebook (v5) with one added setup cell and
+live inference switched on (`RUN_FULL_INFERENCE = True`), so it needs no inference cache. The setup cell
+
+* copies the ten public UNet4 checkpoints of
+  [`akshaysharma2136/umud-5fold-unet4-sota-models`](https://www.kaggle.com/datasets/akshaysharma2136/umud-5fold-unet4-sota-models)
+  (CC0; `apo_fold{0-4}_best.pt`, `fasc_fold{0-4}_best.pt`) to the file names S looks for, and
+* writes `vera_raw.csv` from the 309-row prediction table published in the public notebook
+  [Vera - Seg-Centerline MT Correction (LB 0.45134)](https://www.kaggle.com/code/dreaddevelopment/vera-seg-centerline-mt-correction-lb-0-45134)
+  by `dreaddevelopment` (also saved here as `s_public_rebuild/vera_raw.csv`).
+
+Run it on Kaggle with the challenge data and that dataset attached (GPU about 15 min; CPU about 4 h).
+Its output (`s_public_rebuild/S_public_rebuild.csv`) was identical on GPU and CPU. Blending it in place of
+the original S file:
+
+```bash
+cp -r components components_public_S
+cp s_public_rebuild/S_public_rebuild.csv components_public_S/S_soukeaizenz.csv
+python blend.py --no-verify components_public_S submission.csv
+```
+
+gives `s_public_rebuild/U41_publicS.csv`, which differs from the submitted file by at most 0.13 deg
+(`pa_deg`) and 0.20 mm (`fl_mm`), with `mt_mm` identical. Scored as a late submission (December 2026):
+
+| | Public LB | Private LB |
+|---|---|---|
+| Submitted file (original S) | 0.19408 | 0.22681 |
+| Blend with S from public material | 0.19405 | 0.22635 |
 
 ## Licence
 

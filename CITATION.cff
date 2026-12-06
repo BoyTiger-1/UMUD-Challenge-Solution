@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the component notebooks listed in README.md."
+title: "UMUD Challenge final submission: ensemble of public pipelines"
+type: software
+authors:
+  - given-names: Ronit
+    family-names: Agarwal
+version: 1.0.0
+date-released: 2026-11-24
+license: GPL-3.0-only
+keywords:
+  - ultrasound
+  - muscle architecture
+  - pennation angle
+  - fascicle length
+  - muscle thickness
+  - ensemble
+  - Kaggle
+abstract: >
+  Reproduction package for the final submission to the UMUD Challenge (Muscle Architecture in
+  Ultrasound Data, Kaggle 2026): a per-target weighted ensemble of six public Kaggle notebooks,
+  with hash-verified inputs and a script that regenerates the submitted file.

@@ -1,0 +1,25 @@
+{
+  "id": "watehell/ans-is-simple-physical-scale-u-net-geometry",
+  "id_no": 141438575,
+  "title": "[Ans. is simple] physical scale + U-Net geometry",
+  "code_file": "ans-is-simple-physical-scale-u-net-geometry.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "watehell/umud-r34-unet-weights"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "umud-challenge-muscle-architecture-in-ultrasound-data"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machine_shape": "NvidiaTeslaT4"
+}

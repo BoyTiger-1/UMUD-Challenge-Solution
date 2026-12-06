@@ -1,0 +1,14 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "UMUD Challenge final submission: ensemble of public pipelines",
+  "description": "Hash-verified reproduction of the final UMUD Challenge submission: a per-target weighted ensemble of six public Kaggle notebooks predicting pennation angle, fascicle length and muscle thickness from B-mode ultrasound images.",
+  "version": "1.0.0",
+  "dateCreated": "2026-11-24",
+  "license": "https://spdx.org/licenses/GPL-3.0-only",
+  "programmingLanguage": {"@type": "ComputerLanguage", "name": "Python", "version": "3.12"},
+  "softwareRequirements": ["pandas==3.0.6", "numpy==2.5.4"],
+  "author": [{"@type": "Person", "givenName": "Ronit", "familyName": "Agarwal"}],
+  "keywords": ["ultrasound", "muscle architecture", "ensemble", "Kaggle", "UMUD"],
+  "isPartOf": "https://www.kaggle.com/competitions/umud-challenge-muscle-architecture-in-ultrasound-data"
+}

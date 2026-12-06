@@ -1,0 +1,19 @@
+UMUD Challenge final submission: reproduction package
+Copyright (C) 2026 Ronit Agarwal. Licensed under GPL-3.0-only (see LICENSE).
+
+The submission is an output-level ensemble of six public Kaggle notebooks.
+Snapshots of them, as used, are in source_notebooks/. Copyright remains with
+their authors:
+
+  umud-geometry-first-solution-lb-0-215.ipynb       Gaddam ShivaTeja (shivateja005), v5   GPL-3.0-only (code + dataset)
+  umud-pipeline-v2-lb-0-3389.ipynb                  Hanh Tran (honghanhhh), v1            Apache-2.0 (Kaggle default for public notebooks)
+  lb-0-374-geometry-over-masks-pipeline.ipynb       easonyanyan, v2                       Apache-2.0 (Kaggle default)
+  multi-scale-geometric-engine-0-37450.ipynb        Nilanjan Saha (nilanjansaha123), v1   Apache-2.0 (Kaggle default)
+  anatomynet-biomechanical-u-net-0-399-1-sota.ipynb soukeaizenz, v5                       Apache-2.0 (Kaggle default)
+  ans-is-simple-physical-scale-u-net-geometry.ipynb watehell, v1                          Apache-2.0 (Kaggle default)
+
+Apache-2.0 code may be included in a GPL-3.0 work; the Apache-2.0 text is in
+LICENSES/Apache-2.0.txt.
+
+Original locations: https://www.kaggle.com/code/<author>/<notebook-slug>
+The UMUD challenge data are not included and are subject to the challenge rules.
